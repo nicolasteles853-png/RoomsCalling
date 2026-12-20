@@ -32,6 +32,7 @@ const MAX_NAMES = 50000;
 const NAMES_PER_KEY = 3;
 const MAX_REPORTS = 500;
 const CLIENT_IP_HEADER = String(env('CLIENT_IP_HEADER', '')).toLowerCase();
+const BLOCK_ORIGIN = String(env('BLOCK_ORIGIN', '0')) === '1';
 
 const ALPHA = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const ROOM_ID_REGEX = /^[A-Z0-9]{6}$/;
@@ -156,7 +157,7 @@ const wss = new WebSocket.Server({
   maxPayload: MAX_PAYLOAD,
   verifyClient: (info, done) => {
     // recusa antes de abrir o WebSocket: mais barato sob ataque
-    if (info.req.headers['origin']) return done(false, 403);
+    if (BLOCK_ORIGIN && info.req.headers['origin']) return done(false, 403);
     const ip = getIp(info.req);
     if ((ipBans.get(ip) || 0) > Date.now()) return done(false, 429);
     if (wss.clients.size >= MAX_TOTAL_CONN) return done(false, 503);
