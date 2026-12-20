@@ -39,7 +39,8 @@ const ROOM_ID_REGEX = /^[A-Z0-9]{6}$/;
 const NAME_REGEX = /^[^\p{C}\p{Zl}\p{Zp}<>]{1,30}$/u;
 const B64_REGEX = /^[A-Za-z0-9+/]+={0,2}$/;
 const AVATAR_MAX = 300;
-const AVATAR_HOSTS = String(env('AVATAR_HOSTS', '')).toLowerCase().split(',').map((h) => h.trim()).filter(Boolean);
+// Só aceita fotos hospedadas no Postimages (i.postimg.cc). Para liberar outros sites: AVATAR_HOSTS=postimg.cc,outro.com ; para liberar qualquer site https: AVATAR_HOSTS=
+const AVATAR_HOSTS = String(env('AVATAR_HOSTS', 'postimg.cc')).toLowerCase().split(',').map((h) => h.trim()).filter(Boolean);
 
 // ───────────── Utilidades ─────────────
 const str = (v, max) => (typeof v === 'string' && v.length <= max ? v : '');
